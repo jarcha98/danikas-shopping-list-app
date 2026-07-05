@@ -1,0 +1,21 @@
+---
+description: Read and maintain cross-session project state for agents
+alwaysApply: true
+---
+
+# Project state maintenance
+
+At the **start** of each session, read:
+
+1. `AGENTS.md`
+2. `.cursor/PROJECT_STATE.md`
+
+Use those files to get up to speed before exploring the codebase.
+
+At the **end** of a session (or after completing a meaningful task), update `.cursor/PROJECT_STATE.md`:
+
+- Refresh **Last updated**, **Current focus**, and **Recent changes**
+- Record new **Decisions**, **Known issues**, or **Open questions**
+- Remove outdated entries
+
+Keep updates factual and brief. Do not duplicate full README content — link to `README.md` for stable docs.

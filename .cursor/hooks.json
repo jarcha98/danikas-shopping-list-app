@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-start.sh"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": ".cursor/hooks/session-end.sh"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/track-edits.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/remind-update-state.sh",
+        "loop_limit": 1
+      }
+    ]
+  }
+}
