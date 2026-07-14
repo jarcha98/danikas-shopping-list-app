@@ -1,21 +1,23 @@
 # Project state
 
 > Living context for agents. Update at the end of each meaningful coding session.
-> **Last updated:** 2026-07-05
+> **Last updated:** 2026-07-14
 
 ## Summary
 
 Full-stack notes app with cookie-based JWT auth, role-based access (first user = admin), and a React frontend. Backend is FastAPI + PostgreSQL; frontend is CRA + React Router.
 
-**Status:** Core building block fundamentals complete — ready to scaffold shopping-list app.
+**Status:** Repo being renamed to `danikas-shopping-list-app`; README title/structure updated.
 
 ## Current focus
 
-- Four fundamentals closed in app-builder (see Recent changes).
-- **Next:** scaffold shopping-list repo from this template.
+- Rename project identity to `danikas-shopping-list-app`.
+- GitHub repo rename to `danikas-shopping-list-app` still needs owner action (API token lacks rename permission).
 
 ## Recent changes
 
+- README title and project-structure root folder updated from `app-builder` → `danikas-shopping-list-app`.
+- Attempted `gh repo rename danikas-shopping-list-app` — failed with HTTP 403 (integration cannot rename).
 - **Alembic-only schema:** removed `create_all()` from `main.py`; run `alembic upgrade head` before first start.
 - **Consistent API envelope:** all routes return `{ success, data, message }` via `success_response`.
 - **Refresh flow:** frontend `apiClient` retries on 401 via `/refresh` before logging out.
