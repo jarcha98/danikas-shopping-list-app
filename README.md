@@ -1,4 +1,4 @@
-# app-builder
+# danikas-shopping-list-app
 
 A full-stack authenticated notes application built as a learning and template project. Users can sign up, log in, and manage personal notes. The first registered user becomes an **admin** with broader visibility across users and notes.
 
@@ -65,7 +65,7 @@ flowchart TB
 ### Project structure
 
 ```
-app-builder/
+danikas-shopping-list-app/
 ├── main.py              # FastAPI app entry point
 ├── auth/                # Authentication routes, service, JWT helpers
 ├── notes/               # Notes CRUD routes and service
