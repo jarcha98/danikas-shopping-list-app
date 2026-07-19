@@ -1,0 +1,29 @@
+# Example: NAS/nginx reverse proxy — one origin for UI + API (cookie auth works on HTTP).
+#
+# Replace:
+#   MAC_LAN_IP     — Mac running ./restart-backend-lan.sh
+#   NAS_WEB_ROOT   — path to frontend/build/ on the NAS
+#   server_name    — hostname or IP your wife bookmarks
+
+server {
+    listen 8080;
+    server_name wishlist.home 192.168.1.10;
+
+    root /volume1/web/wishlist;   # NAS_WEB_ROOT — copy frontend/build/ here
+    index index.html;
+
+    # React Router — send unknown paths to the SPA
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Proxy API to FastAPI on your Mac
+    location /api/ {
+        proxy_pass http://192.168.1.5:8000;   # MAC_LAN_IP
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

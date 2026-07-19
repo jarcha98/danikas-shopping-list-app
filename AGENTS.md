@@ -4,12 +4,13 @@ Read this file at the start of every coding session. For current project state, 
 
 ## Quick orientation
 
-**app-builder** is a full-stack authenticated notes app:
+**shopping-list** is a full-stack shopping list app (scaffolded from app-builder):
 
 - **Backend:** FastAPI (`main.py`), PostgreSQL, SQLAlchemy, Alembic
 - **Frontend:** React CRA SPA in `frontend/`
 - **Auth:** HTTP-only cookie JWTs; first signup becomes `admin`
 - **API prefix:** `/api/v1`
+- **Identify:** UI header says "Shopping List"; `/health` returns `"app": "shopping-list"`
 
 See [README.md](README.md) for setup, architecture diagram, and API overview.
 
@@ -26,7 +27,7 @@ Hooks in `.cursor/hooks.json` automate cross-session context:
 
 ### Activating hooks (one-time setup)
 
-1. **Open this repo as the workspace root** (`app-builder/`, not a parent folder).
+1. **Open this repo as the workspace root** (`shopping-list/`, not a parent folder).
 2. **Trust the workspace** when Cursor prompts you — project hooks do not run in untrusted folders.
 3. **Restart Cursor** once after adding or changing `.cursor/hooks.json`.
 4. **Verify hooks loaded:** Cursor Settings → **Customize** → **Hooks**, or **View → Output → Hooks** for errors.

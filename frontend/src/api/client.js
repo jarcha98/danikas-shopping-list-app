@@ -1,10 +1,21 @@
-const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:8000";
+// Empty base = same-origin (/api → backend via setupProxy.js in dev).
+const API_BASE =
+  process.env.REACT_APP_API_BASE_URL !== undefined
+    ? process.env.REACT_APP_API_BASE_URL
+    : "";
 const API_VERSION = "/api/v1";
+const REQUEST_TIMEOUT_MS = 10000;
 
 const SKIP_REFRESH_PATHS = new Set(["/me-cookie", "/refresh"]);
 
 let onUnauthorized = null;
 let refreshPromise = null;
+let authGraceUntil = 0;
+
+/** Ignore 401 → session-expired during fresh login (cookies may lag one tick). */
+export function beginAuthGracePeriod(ms = 5000) {
+  authGraceUntil = Date.now() + ms;
+}
 
 export function registerUnauthorizedHandler(handler) {
   onUnauthorized = handler;
@@ -54,14 +65,34 @@ async function attemptRefresh() {
 }
 
 export async function apiClient(path, options = {}, retried = false) {
-  const response = await fetch(`${API_BASE}${API_VERSION}${path}`, {
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
+  let response;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    response = await fetch(`${API_BASE}${API_VERSION}${path}`, {
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+      ...options,
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") {
+      throw new ApiError(
+        "Server is not responding — try restarting the backend (./restart-backend.sh)",
+        0
+      );
+    }
+    throw new ApiError(
+      "Cannot reach the server — try restarting the backend (./restart-backend.sh)",
+      0
+    );
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   let data = null;
 
@@ -91,7 +122,12 @@ export async function apiClient(path, options = {}, retried = false) {
     }
   }
 
-  if (response.status === 401 && onUnauthorized && path !== "/me-cookie") {
+  if (
+    response.status === 401 &&
+    onUnauthorized &&
+    path !== "/me-cookie" &&
+    Date.now() > authGraceUntil
+  ) {
     onUnauthorized({
       path,
       status: response.status,

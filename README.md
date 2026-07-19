@@ -1,6 +1,8 @@
-# app-builder
+# shopping-list
 
-A full-stack authenticated notes application built as a learning and template project. Users can sign up, log in, and manage personal notes. The first registered user becomes an **admin** with broader visibility across users and notes.
+Full-stack shopping list app (FastAPI + React + PostgreSQL). Scaffolded from the app-builder template — auth and notes CRUD work today; list items are the next feature to build.
+
+The first registered user becomes an **admin** with broader visibility across users and notes.
 
 ## Features
 
@@ -27,7 +29,7 @@ A full-stack authenticated notes application built as a learning and template pr
 ```mermaid
 flowchart TB
     subgraph Client["Browser"]
-        UI["React SPA<br/>Login · Dashboard · Notes"]
+        UI["React SPA<br/>Login · Dashboard · Notes (temp)"]
         AuthCtx["AuthContext + apiClient"]
         UI --> AuthCtx
     end
@@ -65,7 +67,7 @@ flowchart TB
 ### Project structure
 
 ```
-app-builder/
+shopping-list/
 ├── main.py              # FastAPI app entry point
 ├── auth/                # Authentication routes, service, JWT helpers
 ├── notes/               # Notes CRUD routes and service
@@ -144,6 +146,18 @@ cd ..
 
 The app runs at [http://localhost:3000](http://localhost:3000).
 
+### Phone test (same Wi‑Fi) or NAS hosting
+
+See [docs/LAN_AND_NAS.md](docs/LAN_AND_NAS.md). Quick start:
+
+```bash
+./scripts/lan-setup.sh           # prints your Mac IP + .env lines
+./restart-backend-lan.sh       # terminal 1
+./restart-frontend-lan.sh      # terminal 2
+```
+
+For NAS: `./scripts/build-for-nas.sh` and `deploy/nas/nginx.conf.example`.
+
 ### 4. First login
 
 The **first user to sign up** is automatically assigned the `admin` role. Subsequent users receive the `user` role.
@@ -156,8 +170,10 @@ All routes are prefixed with `/api/v1`.
 |------|-----------|
 | Auth (cookie) | `POST /login-cookie`, `POST /logout-cookie`, `GET /me-cookie`, `POST /refresh` |
 | Auth (bearer) | `POST /signup`, `POST /login`, `GET /me` |
-| Users (admin) | `GET /users-cookie`, `DELETE /users-cookie/{user_id}` |
+| Users (admin) | `GET /users-cookie`, `PATCH /users-cookie/{user_id}/role`, `DELETE /users-cookie/{user_id}` |
 | Notes | `GET /notes-cookie`, `POST /notes-cookie`, `PUT /notes-cookie/{note_id}`, `DELETE /notes-cookie/{note_id}` |
+| List items | `GET /list-items-cookie`, `POST /list-items-cookie`, `PUT /list-items-cookie/{item_id}`, `DELETE /list-items-cookie/{item_id}` |
+| Item sources | `POST /list-items-cookie/{item_id}/sources-cookie`, `PUT .../sources-cookie/{source_id}`, `DELETE .../sources-cookie/{source_id}` |
 | Ops | `GET /health`, `GET /metrics` (admin only) |
 
 ## Tests

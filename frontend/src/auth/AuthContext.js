@@ -4,7 +4,10 @@ import {
   loginWithCookie,
   logoutWithCookie,
 } from "../api/auth";
-import { registerUnauthorizedHandler } from "../api/client";
+import {
+  beginAuthGracePeriod,
+  registerUnauthorizedHandler,
+} from "../api/client";
 
 export const AuthContext = createContext(null);
 
@@ -25,6 +28,11 @@ export function AuthProvider({ children }) {
       try {
         const user = await getCurrentUser();
         setCurrentUser(user);
+      } catch {
+        setCurrentUser(null);
+        setAuthMessage(
+          "Cannot reach the server — try restarting the backend (./restart-backend.sh)"
+        );
       } finally {
         setIsAuthLoading(false);
       }
@@ -34,8 +42,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (credentials) => {
-    await loginWithCookie(credentials);
-    const user = await getCurrentUser();
+    beginAuthGracePeriod();
+    const result = await loginWithCookie(credentials);
+    const user = result?.user || (await getCurrentUser());
     setCurrentUser(user);
     setAuthMessage("");
     return user;
@@ -54,6 +63,10 @@ export function AuthProvider({ children }) {
     setAuthMessage("");
   };
 
+  const updateCurrentUser = (user) => {
+    setCurrentUser(user);
+  };
+
   const value = useMemo(
     () => ({
       currentUser,
@@ -61,6 +74,7 @@ export function AuthProvider({ children }) {
       isAuthLoading,
       authMessage,
       clearAuthMessage,
+      updateCurrentUser,
       login,
       logout,
     }),

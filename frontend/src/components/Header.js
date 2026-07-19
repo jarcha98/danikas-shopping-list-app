@@ -1,72 +1,93 @@
 import { Link } from "react-router-dom";
+import Logo from "./Logo";
+import { AccountMenu, isAdmin, isAdminPath } from "../admin";
 
-function Header({ isAuthenticated, currentUser, onLogout, isLoggingOut, pathname }) {
-  const navLinkStyle = (path) => ({
-    color: pathname === path ? "#111" : "#3b5bdb",
-    fontWeight: pathname === path ? "bold" : "normal",
-    textDecoration: "none",
-  });
+function Header({
+  isAuthenticated,
+  currentUser,
+  onLogout,
+  isLoggingOut,
+  pathname,
+  atTargetCount = 0,
+}) {
+  const isAdminRoute = isAdminPath(pathname);
+
+  const navClass = (path) => {
+    const isActive =
+      path === "/list"
+        ? pathname === "/list" || pathname.startsWith("/list/")
+        : pathname === path || pathname.startsWith(`${path}/`);
+    return `nav-link${isActive ? " nav-link--active" : ""}`;
+  };
+
+  const headerClass = [
+    "site-header",
+    isAdminRoute ? "site-header--admin" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div
-      style={{
-        background: "white",
-        borderBottom: "1px solid #ddd",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "900px",
-          margin: "0 auto",
-          padding: "14px 20px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <div style={{ fontWeight: "bold", fontSize: "20px" }}>App Builder</div>
+    <header className={headerClass}>
+      <div className="site-header__inner">
+        <Link
+          to={isAuthenticated ? "/list" : "/login"}
+          className="site-header__brand"
+        >
+          <Logo size={36} className="site-header__logo" />
+          <div className="site-header__brand-text">
+            <div className="site-header__title">Wishlist</div>
+            <div className="site-header__tagline">
+              {isAdminRoute ? "Admin console" : "Save what you love"}
+            </div>
+          </div>
+        </Link>
 
-        <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-          {isAuthenticated ? (
-            <>
-              <Link to="/dashboard" style={navLinkStyle("/dashboard")}>
-                Dashboard
+        {isAuthenticated ? (
+          <>
+            <nav
+              className="site-header__nav site-header__nav--desktop"
+              aria-label="Main"
+            >
+              <Link to="/list" className={navClass("/list")}>
+                My List
+                {atTargetCount > 0 && (
+                  <span className="nav-badge" aria-label={`${atTargetCount} on sale`}>
+                    {atTargetCount}
+                  </span>
+                )}
               </Link>
-              <Link to="/notes" style={navLinkStyle("/notes")}>
-                Notes
+              <Link to="/dashboard" className={navClass("/dashboard")}>
+                Overview
               </Link>
-              <span style={{ fontSize: "14px", color: "#555" }}>
-                {currentUser?.username}
-              </span>
-              <button
-                onClick={onLogout}
-                disabled={isLoggingOut}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: "6px",
-                  border: "none",
-                  background: "#6c757d",
-                  color: "white",
-                  cursor: isLoggingOut ? "not-allowed" : "pointer",
-                  opacity: isLoggingOut ? 0.7 : 1,
-                }}
-              >
-                {isLoggingOut ? "Logging out..." : "Logout"}
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/login" style={navLinkStyle("/login")}>
-                Login
-              </Link>
-              <Link to="/signup" style={navLinkStyle("/signup")}>
-                Sign Up
-              </Link>
-            </>
-          )}
-        </div>
+              {isAdmin(currentUser) && (
+                <Link to="/admin" className={`${navClass("/admin")} nav-link--admin`}>
+                  Admin
+                </Link>
+              )}
+            </nav>
+
+            <AccountMenu
+              user={currentUser}
+              onLogout={onLogout}
+              isLoggingOut={isLoggingOut}
+            />
+          </>
+        ) : (
+          <nav
+            className="site-header__nav site-header__nav--desktop"
+            aria-label="Account"
+          >
+            <Link to="/login" className={navClass("/login")}>
+              Log in
+            </Link>
+            <Link to="/signup" className={navClass("/signup")}>
+              Sign up
+            </Link>
+          </nav>
+        )}
       </div>
-    </div>
+    </header>
   );
 }
 

@@ -16,4 +16,6 @@ fi
 
 echo "🚀 Starting frontend..."
 cd "$FRONTEND_DIR" || exit 1
+export REACT_APP_API_BASE_URL=
+export PROXY_TARGET="http://127.0.0.1:8000"
 npm start

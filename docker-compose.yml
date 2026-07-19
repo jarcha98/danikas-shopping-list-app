@@ -1,7 +1,8 @@
+name: shopping-list
+
 services:
   db:
     image: postgres:16
-    container_name: app_builder_db
     restart: unless-stopped
     environment:
       POSTGRES_USER: appuser

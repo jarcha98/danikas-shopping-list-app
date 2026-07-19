@@ -1,6 +1,6 @@
 # Frontend
 
-React SPA for the app-builder notes application.
+React SPA for the **shopping-list** app (FastAPI backend).
 
 See the [project README](../README.md) for architecture, setup, and API documentation.
 

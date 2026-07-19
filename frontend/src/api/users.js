@@ -9,3 +9,10 @@ export function deleteUserById(userId) {
     method: "DELETE",
   });
 }
+
+export function updateUserRole(userId, role) {
+  return apiClient(`/users-cookie/${userId}/role`, {
+    method: "PATCH",
+    body: JSON.stringify({ role }),
+  });
+}

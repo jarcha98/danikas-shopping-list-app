@@ -1,70 +1,101 @@
-function LoginPage({ loginForm, setLoginForm, handleLogin, isLoggingIn }) {
+import { Link } from "react-router-dom";
+import Logo from "../components/Logo";
+import { platformAuthenticatorAvailable, passkeysAvailable } from "../utils/passkey";
+import { useEffect, useState } from "react";
+
+function LoginPage({
+  loginForm,
+  setLoginForm,
+  handleLogin,
+  handlePasskeyLogin,
+  isLoggingIn,
+  isPasskeyLoggingIn,
+}) {
+  const [faceIdAvailable, setFaceIdAvailable] = useState(false);
+
+  useEffect(() => {
+    platformAuthenticatorAvailable().then(setFaceIdAvailable);
+  }, []);
+
   return (
-    <div
-      style={{
-        background: "white",
-        padding: "24px",
-        borderRadius: "12px",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
-        maxWidth: "500px",
-        margin: "0 auto",
-      }}
-    >
-      <h2 style={{ marginTop: 0 }}>Login</h2>
+    <div className="card card--auth">
+      <div className="auth-logo">
+        <Logo size={48} />
+      </div>
+      <h1 className="page-title">Welcome back</h1>
+      <p className="page-subtitle">Log in to your wishlist</p>
+
+      {passkeysAvailable() && (
+        <button
+          type="button"
+          className="btn btn--secondary"
+          style={{ width: "100%", marginBottom: "1rem" }}
+          onClick={handlePasskeyLogin}
+          disabled={isPasskeyLoggingIn || isLoggingIn}
+        >
+          {isPasskeyLoggingIn
+            ? "Checking Face ID…"
+            : faceIdAvailable
+              ? "Sign in with Face ID"
+              : "Sign in with passkey"}
+        </button>
+      )}
+
+      <div className="auth-divider">
+        <span>or use email</span>
+      </div>
 
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "12px" }}>
+        <div className="form-group">
+          <label className="form-label" htmlFor="login-email">
+            Email or username
+          </label>
           <input
+            id="login-email"
             type="text"
-            placeholder="Username"
-            value={loginForm.username}
+            autoComplete="username"
+            className="form-input"
+            placeholder="you@example.com or your username"
+            value={loginForm.email}
             onChange={(e) =>
-              setLoginForm({ ...loginForm, username: e.target.value })
+              setLoginForm({ ...loginForm, email: e.target.value })
             }
-            style={{
-              width: "100%",
-              padding: "10px",
-              borderRadius: "6px",
-              border: "1px solid #ccc",
-              boxSizing: "border-box",
-            }}
           />
         </div>
 
-        <div style={{ marginBottom: "12px" }}>
+        <div className="form-group">
+          <label className="form-label" htmlFor="login-password">
+            Password
+          </label>
           <input
+            id="login-password"
             type="password"
-            placeholder="Password"
+            autoComplete="current-password"
+            className="form-input"
             value={loginForm.password}
             onChange={(e) =>
               setLoginForm({ ...loginForm, password: e.target.value })
             }
-            style={{
-              width: "100%",
-              padding: "10px",
-              borderRadius: "6px",
-              border: "1px solid #ccc",
-              boxSizing: "border-box",
-            }}
           />
         </div>
 
         <button
           type="submit"
-          disabled={isLoggingIn}
-          style={{
-            padding: "10px 14px",
-            borderRadius: "6px",
-            border: "none",
-            background: "#007bff",
-            color: "white",
-            cursor: isLoggingIn ? "not-allowed" : "pointer",
-            opacity: isLoggingIn ? 0.7 : 1,
-          }}
+          className="btn btn--primary"
+          disabled={isLoggingIn || isPasskeyLoggingIn}
+          style={{ width: "100%" }}
         >
-          {isLoggingIn ? "Logging in..." : "Login"}
+          {isLoggingIn ? "Logging in…" : "Log in"}
         </button>
       </form>
+
+      <p className="auth-footer">
+        <Link to="/forgot-password">Forgot password?</Link>
+      </p>
+
+      <p className="auth-footer">
+        New here? <Link to="/signup">Create an account</Link>
+      </p>
     </div>
   );
 }

@@ -3,8 +3,11 @@ import os
 from fastapi import FastAPI, Depends
 from utils.admin import require_admin_metrics
 from fastapi.middleware.cors import CORSMiddleware
+from apscheduler.schedulers.background import BackgroundScheduler
 
 from auth.routes import router as auth_router
+from list_items.routes import router as list_items_router
+from list_items.price_scheduler import run_scheduled_daily_summaries, run_scheduled_price_checks
 from notes.routes import router as notes_router
 import db.models  # registers models for Alembic metadata
 from utils.responses import success_response
@@ -20,6 +23,8 @@ from utils.metrics import track_request, get_metrics
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+price_check_scheduler: BackgroundScheduler | None = None
 
 app = FastAPI()
 
@@ -138,22 +143,64 @@ app.include_router(
     tags=["notes"],
 )
 
+app.include_router(
+    list_items_router,
+    prefix="/api/v1",
+    tags=["list-items"],
+)
+
 @app.on_event("startup")
 def startup_event():
+    global price_check_scheduler
+
     logger.info("FastAPI app started successfully")
+
+    if os.getenv("PRICE_CHECK_ENABLED", "false").lower() in ("1", "true", "yes"):
+        hours = float(os.getenv("PRICE_CHECK_INTERVAL_HOURS", "24"))
+        price_check_scheduler = BackgroundScheduler()
+        price_check_scheduler.add_job(
+            run_scheduled_price_checks,
+            "interval",
+            hours=hours,
+            id="price_check",
+            replace_existing=True,
+        )
+        price_check_scheduler.start()
+        logger.info("Price check scheduler started (every %s hours)", hours)
+
+    if os.getenv("DAILY_SUMMARY_ENABLED", "true").lower() in ("1", "true", "yes"):
+        summary_hour = int(os.getenv("DAILY_SUMMARY_HOUR_UTC", "20"))
+        if price_check_scheduler is None:
+            price_check_scheduler = BackgroundScheduler()
+        price_check_scheduler.add_job(
+            run_scheduled_daily_summaries,
+            "cron",
+            hour=summary_hour,
+            id="daily_deal_summary",
+            replace_existing=True,
+        )
+        if not price_check_scheduler.running:
+            price_check_scheduler.start()
+        logger.info("Daily deal summary scheduled at %s:00 UTC", summary_hour)
+
+
+@app.on_event("shutdown")
+def shutdown_event():
+    if price_check_scheduler:
+        price_check_scheduler.shutdown(wait=False)
 
 
 @app.get("/")
 def read_root():
     return success_response(
-        data={"message": "Hello from FastAPI"},
+        data={"app": "shopping-list", "message": "Shopping List API"},
     )
 
 
 @app.get("/health")
 def health():
     return success_response(
-        data={"status": "ok"},
+        data={"app": "shopping-list", "status": "ok"},
         message="Service healthy",
     )
 
