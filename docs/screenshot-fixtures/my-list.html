@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="balanced">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=390" />
+  <title>My List — Wishlist (fixture)</title>
+  <link rel="stylesheet" href="../../frontend/src/index.css" />
+  <link rel="stylesheet" href="../../frontend/src/styles/app.css" />
+  <style>
+    body { min-width: 390px; }
+    .fixture-frame { max-width: 430px; margin: 0 auto; }
+    .item-thumb--fixture {
+      width: 56px; height: 56px; border-radius: 10px;
+      background: linear-gradient(145deg, #e8a898, #c97a6a);
+      flex-shrink: 0;
+    }
+    .item-thumb--fixture.teal { background: linear-gradient(145deg, #7eb8c4, #4a7c8c); }
+    .item-thumb--fixture.sage { background: linear-gradient(145deg, #9bb89e, #6b8f71); }
+    .bottom-nav__icon-wrap { min-height: 1.25rem; }
+  </style>
+</head>
+<body>
+  <div class="fixture-frame app-shell app-shell--with-nav">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="#">
+          <svg class="site-header__logo" width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="4" y1="2" x2="28" y2="30">
+                <stop offset="0%" stop-color="#e8a898"/><stop offset="100%" stop-color="#c97a6a"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="8" fill="url(#g)"/>
+            <path d="M10 9.5h12a1.5 1.5 0 0 1 1.5 1.5v14.5l-7.25-4.35L9 25.5V11a1.5 1.5 0 0 1 1.5-1.5Z" fill="#fff" fill-opacity=".95"/>
+          </svg>
+          <div class="site-header__brand-text">
+            <div class="site-header__title">Wishlist</div>
+            <div class="site-header__tagline">Save what you love</div>
+          </div>
+        </a>
+        <nav class="site-header__nav site-header__nav--desktop" aria-label="Main">
+          <a href="#" class="nav-link nav-link--active">My List<span class="nav-badge">1</span></a>
+          <a href="#" class="nav-link">Overview</a>
+          <a href="#" class="nav-link nav-link--admin">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="list-page-header">
+        <div class="list-page-header__row">
+          <div>
+            <h1 class="page-title">My List</h1>
+            <p class="page-subtitle">Things you’re eyeing</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm">Check prices</button>
+        </div>
+        <div class="alert alert--info list-alert">
+          1 item needs a store link or price before watch is ready.
+        </div>
+      </div>
+
+      <form class="card quick-add" onsubmit="return false;">
+        <label class="form-label" for="q">Add item</label>
+        <p class="page-subtitle quick-add__hint">Search a product, paste a store link, or type a name.</p>
+        <div class="quick-add__row">
+          <input id="q" class="form-input" value="wireless headphones" readonly />
+        </div>
+        <div class="quick-add__actions">
+          <button type="button" class="btn btn--secondary">Find stores</button>
+          <button type="button" class="btn btn--primary">Add by name</button>
+        </div>
+      </form>
+
+      <div class="category-filters" role="group" aria-label="Filter by category">
+        <button type="button" class="category-chip category-chip--active">All</button>
+        <button type="button" class="category-chip">Home</button>
+        <button type="button" class="category-chip">Tech</button>
+      </div>
+
+      <section class="catalog-section">
+        <h2 class="list-section-title">Watching <span class="list-section-title__count">3</span></h2>
+        <ul class="catalog-list">
+          <li class="catalog-item catalog-item--has-image catalog-item--watch-lower">
+            <div class="catalog-item__check"><input type="checkbox" aria-label="Mark kettle" /></div>
+            <div class="catalog-item__main">
+              <div class="catalog-item__link">
+                <div class="item-thumb item-thumb--fixture"></div>
+                <div class="catalog-item__body">
+                  <p class="catalog-item__eyebrow">The Warehouse</p>
+                  <div class="catalog-item__title-row">
+                    <h3 class="catalog-item__title">Electric kettle 1.7L</h3>
+                    <span class="catalog-item__badge catalog-item__badge--good-soft">At your price</span>
+                  </div>
+                </div>
+                <div class="catalog-item__price-col">
+                  <span class="catalog-item__price">$34.00</span>
+                  <span class="catalog-item__watch catalog-item__watch--lower">↓ Lower $5.00</span>
+                  <span class="catalog-item__was-price">was $39.00</span>
+                </div>
+                <span class="catalog-item__chevron" aria-hidden="true">›</span>
+              </div>
+            </div>
+          </li>
+          <li class="catalog-item catalog-item--has-image catalog-item--watch-higher">
+            <div class="catalog-item__check"><input type="checkbox" /></div>
+            <div class="catalog-item__main">
+              <div class="catalog-item__link">
+                <div class="item-thumb item-thumb--fixture teal"></div>
+                <div class="catalog-item__body">
+                  <p class="catalog-item__eyebrow">Noel Leeming</p>
+                  <div class="catalog-item__title-row">
+                    <h3 class="catalog-item__title">Noise-cancelling headphones</h3>
+                  </div>
+                </div>
+                <div class="catalog-item__price-col">
+                  <span class="catalog-item__price">$289.00</span>
+                  <span class="catalog-item__watch catalog-item__watch--higher">↑ Higher $20.00</span>
+                  <span class="catalog-item__was-price">was $269.00</span>
+                </div>
+                <span class="catalog-item__chevron" aria-hidden="true">›</span>
+              </div>
+            </div>
+          </li>
+          <li class="catalog-item catalog-item--has-image">
+            <div class="catalog-item__check"><input type="checkbox" /></div>
+            <div class="catalog-item__main">
+              <div class="catalog-item__link">
+                <div class="item-thumb item-thumb--fixture sage"></div>
+                <div class="catalog-item__body">
+                  <p class="catalog-item__eyebrow catalog-item__eyebrow--muted">No store link</p>
+                  <div class="catalog-item__title-row">
+                    <h3 class="catalog-item__title">Linen duvet cover set</h3>
+                    <span class="catalog-item__badge catalog-item__badge--setup">Needs setup</span>
+                  </div>
+                </div>
+                <div class="catalog-item__price-col catalog-item__price-col--empty">
+                  <span class="catalog-item__no-price">No price</span>
+                </div>
+                <span class="catalog-item__chevron" aria-hidden="true">›</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <a class="bottom-nav__item bottom-nav__item--active" href="#">
+        <span class="bottom-nav__icon-wrap"><span class="bottom-nav__badge">1</span></span>
+        <span class="bottom-nav__label">My List</span>
+      </a>
+      <a class="bottom-nav__item" href="#"><span class="bottom-nav__label">Overview</span></a>
+      <a class="bottom-nav__item bottom-nav__item--admin" href="#"><span class="bottom-nav__label">Admin</span></a>
+    </nav>
+  </div>
+</body>
+</html>

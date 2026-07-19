@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="balanced">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=390" />
+  <title>Overview — Wishlist (fixture)</title>
+  <link rel="stylesheet" href="../../frontend/src/index.css" />
+  <link rel="stylesheet" href="../../frontend/src/styles/app.css" />
+  <style>
+    body { min-width: 390px; }
+    .fixture-frame { max-width: 430px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="fixture-frame app-shell app-shell--with-nav">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="#">
+          <svg class="site-header__logo" width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="4" y1="2" x2="28" y2="30">
+                <stop offset="0%" stop-color="#e8a898"/><stop offset="100%" stop-color="#c97a6a"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="8" fill="url(#g)"/>
+            <path d="M10 9.5h12a1.5 1.5 0 0 1 1.5 1.5v14.5l-7.25-4.35L9 25.5V11a1.5 1.5 0 0 1 1.5-1.5Z" fill="#fff" fill-opacity=".95"/>
+          </svg>
+          <div class="site-header__brand-text">
+            <div class="site-header__title">Wishlist</div>
+            <div class="site-header__tagline">Save what you love</div>
+          </div>
+        </a>
+        <nav class="site-header__nav site-header__nav--desktop" aria-label="Main">
+          <a href="#" class="nav-link">My List</a>
+          <a href="#" class="nav-link nav-link--active">Overview</a>
+          <a href="#" class="nav-link nav-link--admin">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="card">
+        <h1 class="page-title">Overview</h1>
+        <p class="page-subtitle">Welcome back, danika</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">My items</div>
+            <div class="stat-card__value">12</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">On sale</div>
+            <div class="stat-card__value stat-card__value--good">3</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Checked off</div>
+            <div class="stat-card__value">4</div>
+          </div>
+        </div>
+
+        <section class="profile-settings">
+          <h2 class="section-heading">Price alerts</h2>
+          <p class="page-subtitle profile-settings__hint">
+            Get a <strong>daily email</strong> listing items below the retail price
+            we saved when you added them.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" value="danika@example.com" readonly />
+          </div>
+          <label class="form-check">
+            <input type="checkbox" checked disabled />
+            Email me when items go on sale
+          </label>
+        </section>
+
+        <section class="profile-settings">
+          <h2 class="section-heading">Security</h2>
+          <p class="page-subtitle">Change password · add Face ID / passkey · log out other sessions</p>
+          <button type="button" class="btn btn--secondary">Change password</button>
+          <button type="button" class="btn btn--secondary" style="margin-left:.5rem">Add passkey</button>
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <a class="bottom-nav__item" href="#"><span class="bottom-nav__label">My List</span></a>
+      <a class="bottom-nav__item bottom-nav__item--active" href="#"><span class="bottom-nav__label">Overview</span></a>
+      <a class="bottom-nav__item bottom-nav__item--admin" href="#"><span class="bottom-nav__label">Admin</span></a>
+    </nav>
+  </div>
+</body>
+</html>

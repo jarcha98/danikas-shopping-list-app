@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="balanced">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=390" />
+  <title>Item detail — Wishlist (fixture)</title>
+  <link rel="stylesheet" href="../../frontend/src/index.css" />
+  <link rel="stylesheet" href="../../frontend/src/styles/app.css" />
+  <style>
+    body { min-width: 390px; }
+    .fixture-frame { max-width: 430px; margin: 0 auto; }
+    .item-thumb--fixture-lg {
+      width: 88px; height: 88px; border-radius: 14px;
+      background: linear-gradient(145deg, #e8a898, #c97a6a);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="fixture-frame app-shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="#">
+          <svg class="site-header__logo" width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="4" y1="2" x2="28" y2="30">
+                <stop offset="0%" stop-color="#e8a898"/><stop offset="100%" stop-color="#c97a6a"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="8" fill="url(#g)"/>
+            <path d="M10 9.5h12a1.5 1.5 0 0 1 1.5 1.5v14.5l-7.25-4.35L9 25.5V11a1.5 1.5 0 0 1 1.5-1.5Z" fill="#fff" fill-opacity=".95"/>
+          </svg>
+          <div class="site-header__brand-text">
+            <div class="site-header__title">Wishlist</div>
+            <div class="site-header__tagline">Save what you love</div>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="detail-page">
+        <a href="#" class="detail-page__back">← Back to list</a>
+
+        <div class="card detail-card">
+          <div class="detail-card__hero">
+            <div class="item-thumb item-thumb--fixture-lg"></div>
+            <div class="detail-card__hero-text">
+              <h1 class="page-title detail-card__title">Electric kettle 1.7L</h1>
+              <p class="detail-card__target">Target $35.00</p>
+              <p class="price-badge price-badge--good">At or below your target</p>
+            </div>
+          </div>
+
+          <form class="detail-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input class="form-input" value="Electric kettle 1.7L" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target price</label>
+              <input class="form-input" value="35.00" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input class="form-input" value="Home" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <textarea class="form-input" rows="2" readonly>Stainless, keep under $40</textarea>
+            </div>
+            <button type="button" class="btn btn--primary">Save changes</button>
+          </form>
+        </div>
+
+        <section class="card">
+          <h2 class="section-heading">Store links</h2>
+          <p class="page-subtitle">Watch prices across shops. Run a check to refresh the current price.</p>
+          <ul class="source-list">
+            <li class="source-card">
+              <div>
+                <div class="source-card__retailer">The Warehouse</div>
+                <div class="source-card__price">$34.00 <span class="source-card__was">was $39.00</span></div>
+                <div class="source-card__checked">Checked just now</div>
+              </div>
+              <div class="source-card__actions">
+                <button type="button" class="btn btn--secondary btn--sm">Check price</button>
+                <a class="source-card__link" href="#">Open store</a>
+              </div>
+            </li>
+          </ul>
+          <button type="button" class="btn btn--secondary" style="margin-top:1rem">+ Add store link</button>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

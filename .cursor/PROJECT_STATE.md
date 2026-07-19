@@ -9,6 +9,7 @@ Wishlist app with email signup/verification, passkeys (Face ID on HTTPS), PWA po
 ## Current focus
 
 - **GitHub synced** from `wishlist.zip` (2026-07-19): notes-template repo replaced with full wishlist app source (no venv/node_modules/build/DB data).
+- **README** rewritten for the live wishlist; added **Screenshots** gallery (`docs/screenshots/`) covering login, signup, forgot password, My List, item detail, overview, and admin.
 - Local/NAS runtime status from earlier sessions may still apply; re-verify after pull.
 
 ### Resume here (NAS deploy)
